@@ -37,7 +37,7 @@ full human oversight at each stage.
 ### Public API (what Dungeon Train calls)
 
 `games.brennan.dtmodverify.api.ModVerify`: `scan(Set<String> exemptIds)`, `current(long timeoutMs)`,
-`isDone()`, `fileOf(String modId)`, `tierOf(FileFingerprint, Set<String>, Map<String, Set<String>>, Set<String>)`,
+`isDone()`, `fileOf(String modId)`, `rehash(Collection<String> fileNames)` (0.3.0), `tierOf(FileFingerprint, Set<String>, Map<String, Set<String>>, Set<String>)`,
 `verify(String relayBaseUrl, String dtVersion, List<FileFingerprint>)`, `version()`.
 Changing a signature is a MAJOR bump and needs a matching DT change.
 
