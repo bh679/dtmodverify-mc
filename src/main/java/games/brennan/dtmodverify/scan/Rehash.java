@@ -33,8 +33,8 @@ final class Rehash {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String P = DtModVerify.LOG_PREFIX;
 
-    /** Re-hash rounds allowed per JVM. */
-    static final int MAX_ROUNDS = 2;
+    /** Re-hash rounds allowed per JVM: a runaway guard (each round reads only the flagged jars). */
+    static final int MAX_ROUNDS = 6;
 
     private static volatile Map<String, InstalledFileScanner.Source> sources = Map.of();
     private static volatile Path modsDir;

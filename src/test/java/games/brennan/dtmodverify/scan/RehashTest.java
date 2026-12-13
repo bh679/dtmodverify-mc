@@ -97,7 +97,7 @@ class RehashTest {
     }
 
     @Test
-    @DisplayName("At most two rounds per launch; a third answers the current result unchanged")
+    @DisplayName("Past the per-launch round budget, a rehash answers the current result unchanged")
     void roundBudget(@TempDir Path dir) throws Exception {
         Path a = dir.resolve("a.jar");
         Files.write(a, data(1000, 1));
