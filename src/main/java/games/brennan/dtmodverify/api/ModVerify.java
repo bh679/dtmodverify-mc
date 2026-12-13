@@ -43,6 +43,17 @@ public final class ModVerify {
         return InstalledFileScanner.current(timeoutMs);
     }
 
+    /**
+     * Read the named files again, past the operating system's file cache, and swap their fresh
+     * fingerprints into what {@link #current} answers (0.3.0). For files the host could not verify:
+     * a copy that went bad in memory reads wrong once and right on a fresh read, which used to take a
+     * restart. Only files the scan found, at most two rounds per launch; never approves anything by
+     * itself. Completes with the updated list, or the current one unchanged when there is nothing to do.
+     */
+    public static CompletableFuture<List<FileFingerprint>> rehash(java.util.Collection<String> fileNames) {
+        return InstalledFileScanner.rehash(fileNames);
+    }
+
     /** Has the scan finished (with any result)? */
     public static boolean isDone() {
         return InstalledFileScanner.isDone();
